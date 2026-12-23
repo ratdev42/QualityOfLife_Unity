@@ -1,0 +1,6 @@
+{
+    "name": "EnumForge.Editor",
+    "rootNamespace": "EnumForge",
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

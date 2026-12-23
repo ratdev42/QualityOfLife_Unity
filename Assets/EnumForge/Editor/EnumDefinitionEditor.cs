@@ -38,17 +38,20 @@ namespace EnumForge.Editor
             };
 
 #pragma warning disable UDR0004 // unsubscribed in OnDisable
-#pragma warning disable UDR0005 // unsubscribed in OnDisable
             Undo.undoRedoPerformed += OnUndoRedo;
 #pragma warning restore UDR0004
-#pragma warning restore UDR0005
             RefreshStatus();
         }
 
         private void OnDisable()
         {
             Undo.undoRedoPerformed -= OnUndoRedo;
-            EditorDelay.CancelAll(this);
+            EditorApplication.delayCall -= GenerateFromInspector;
+        }
+
+        private void OnDestroy()
+        {
+            EditorApplication.delayCall -= GenerateFromInspector;
         }
 
         private void OnUndoRedo()
@@ -151,8 +154,9 @@ namespace EnumForge.Editor
                 {
                     GUIUtility.keyboardControl = 0; // takes focus off the field, so the delayed field saves its text
 
-                    EditorDelay.Call(this, GenerateFromInspector);
-                    
+                    EditorApplication.delayCall -= GenerateFromInspector; // avoids queuing it twice
+                    EditorApplication.delayCall += GenerateFromInspector;
+
                     GUIUtility.ExitGUI();
                 }
             }
